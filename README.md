@@ -1,4 +1,4 @@
-# Clinical Trials Database Part 1
+# Clinical Trials Database
 
 This project links drug and biological interventions from ClinicalTrials.gov to molecules, mechanisms of action, and targets from ChEMBL. Trial records include the eligibility criteria as reported by ClinicalTrials.gov.
 

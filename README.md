@@ -23,35 +23,37 @@ flowchart LR
     enrollment_count
     enrollment_type
     minimum_age
-    maximum_age"] --- INTERVENTION["INTERVENTION
+    maximum_age"] ---|one to zero or more| INTERVENTION["INTERVENTION
     Source: ClinicalTrials.gov
     intervention_id (PK)
     nct_id (FK)
     reported_name
     intervention_type"]
-    INTERVENTION --- INTERVENTION_MOLECULE["INTERVENTION_MOLECULE
+    INTERVENTION ---|one to zero or more| INTERVENTION_MOLECULE["INTERVENTION_MOLECULE
     Source: our matching to link clinical trial to ChEMBL
     intervention_id (PK, FK)
     chembl_id (PK, FK)
     match_method"]
-    INTERVENTION_MOLECULE --- MOLECULE["MOLECULE
+    INTERVENTION_MOLECULE ---|zero or more to one| MOLECULE["MOLECULE
     Source: ChEMBL
     chembl_id (PK)
     preferred_name
     max_phase"]
-    MOLECULE --- MECHANISM["MECHANISM
+    MOLECULE ---|one to zero or more| MECHANISM["MECHANISM
     Source: ChEMBL
     mechanism_id (PK)
     chembl_id (FK)
     target_chembl_id (FK)
     mechanism_description
     action_type"]
-    MECHANISM --- TARGET["TARGET
+    MECHANISM ---|zero or more to zero or one| TARGET["TARGET
     Source: ChEMBL
     target_chembl_id (PK)
     target_name
     target_type"]
 ```
+
+NOTE: The diagram shows what the database allows: one intervention can link to multiple molecules, and one molecule can link to multiple interventions. For this proof of concept, the importer (api.py) saves a link only when a name lookup finds exactly one molecule. Importing more molecules could mean looking up more mechanisms and targets in ChEMBL, which could make the import take longer. When I tried this it took way too long, so for this POC, there aren't multiple molecules per intervention loaded, even though that COULD happen in theory.
 
 ## Table columns
 

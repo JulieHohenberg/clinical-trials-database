@@ -1,4 +1,5 @@
 # Clinical Trials Database
+Final project for Database Systems and Data Preparation, Fall 2026, with Dr. Arun Sharma.
 
 This project links drug and biological interventions from ClinicalTrials.gov to molecules, mechanisms of action, and targets from ChEMBL. Trial records include the eligibility criteria as reported by ClinicalTrials.gov.
 

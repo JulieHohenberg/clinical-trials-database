@@ -137,6 +137,8 @@ source .venv/bin/activate
 python -m pip install pandas sqlalchemy psycopg2-binary python-dotenv
 ```
 
+`sample_trials.py` randomly picks up to 500 interventional studies on non-small cell lung cancer from ClinicalTrials.gov using seed 42 and saves their IDs to `trial_ids.txt`.
+
 The existing `trial_ids.txt` file is read from the project folder. Each NCT ID should be on its own line. A `.env` file must also be placed beside `api.py` with the database URL:
 
 ```dotenv
